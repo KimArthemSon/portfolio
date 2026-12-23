@@ -24,13 +24,8 @@ export function Services({ content, profile }: ServicesProps) {
       </h2>
 
       {/* Part 1 — who I am */}
-      <div className="mt-14 lg:mt-20">
-        <p className="eyebrow flex items-center gap-2.5">
-          <StatusDot pulse />
-          {about.label}
-        </p>
-
-        <div className="mt-6 grid items-center gap-8 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-10 lg:mt-14">
+        <div className="grid items-center gap-8 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
           {profile.avatar && (
             <div className="stagger-item w-52 sm:w-auto" style={stagger(0)}>
               <div className="animate-float motion-reduce:animate-none">
@@ -63,7 +58,14 @@ export function Services({ content, profile }: ServicesProps) {
           )}
 
           <div>
-            <dl className="divide-y divide-ink/10 border-y border-ink/10">
+            <p className="stagger-item text-2xl font-normal tracking-[-0.02em] text-ink sm:text-3xl" style={stagger(0)}>
+              {profile.name}
+            </p>
+            <p className="stagger-item mt-1 text-[15px] text-muted" style={stagger(1)}>
+              {profile.role}
+            </p>
+
+            <dl className="mt-7 divide-y divide-ink/10 border-y border-ink/10">
               {about.facts.map(({ label, value }, i) => (
                 <div
                   key={label}
