@@ -121,7 +121,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 
         <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-            View project
+            View case study
           </span>
           <FiArrowUpRight
             aria-hidden="true"

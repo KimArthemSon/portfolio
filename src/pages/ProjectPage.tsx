@@ -78,6 +78,15 @@ export function ProjectPage({ projects, id, siteName }: ProjectPageProps) {
   );
 }
 
+const caseStudySections: { label: string; key: keyof Project['caseStudy'] }[] = [
+  { label: 'Problem', key: 'problem' },
+  { label: 'My role', key: 'role' },
+  { label: 'Solution', key: 'solution' },
+  { label: 'Challenge', key: 'challenge' },
+  { label: 'Result', key: 'result' },
+  { label: 'What I learned', key: 'learned' },
+];
+
 interface ProjectDetailProps {
   project: Project;
   index: number;
@@ -99,38 +108,31 @@ function ProjectDetail({ project, index }: ProjectDetailProps) {
         <ProjectGallery project={project} demoHref={demo?.href} />
       </div>
 
-      <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+      <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div className="stagger-item" style={stagger(2)}>
-          <h2 className="eyebrow">Overview</h2>
-          <p className="body-copy mt-4">{project.summary}</p>
+          <h2 className="eyebrow">Type</h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">{project.meta.join(', ')}</p>
 
-          <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label={`${project.name} links`}>
+          <h2 className="eyebrow mt-10">Tech stack</h2>
+          <PillList items={project.tech} label={`${project.name} tech stack`} className="mt-4" />
+
+          <h2 className="eyebrow mt-10">Links</h2>
+          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label={`${project.name} links`}>
             {project.links.map((link) => (
               <li key={link.label}>
                 <ProjectLinkItem link={link} />
               </li>
             ))}
           </ul>
-
-          <h2 className="eyebrow mt-10">Tech stack</h2>
-          <PillList items={project.tech} label={`${project.name} tech stack`} className="mt-4" />
         </div>
 
         <div>
-          <h2 className="eyebrow stagger-item" style={stagger(3)}>
-            Highlights
-          </h2>
-          <ul className="mt-4 space-y-4">
-            {project.highlights.map((highlight, i) => (
-              <li key={highlight} className="stagger-item group/item flex gap-4" style={stagger(i + 4)}>
-                <span
-                  aria-hidden="true"
-                  className="mt-[13px] h-px w-3 shrink-0 bg-ink/30 transition-[width,background-color] duration-300 group-hover/item:w-5 group-hover/item:bg-ink"
-                />
-                <span className="body-copy">{highlight}</span>
-              </li>
-            ))}
-          </ul>
+          {caseStudySections.map(({ label, key }, i) => (
+            <div key={key} className="stagger-item border-t border-ink/10 py-6 first:border-t-0 first:pt-0 last:pb-0" style={stagger(i + 3)}>
+              <h2 className="eyebrow">{label}</h2>
+              <p className="body-copy mt-3">{project.caseStudy[key]}</p>
+            </div>
+          ))}
         </div>
       </div>
     </Section>

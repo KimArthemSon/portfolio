@@ -6,12 +6,22 @@ export const projects: Project[] = [
   {
     id: 'plantscope',
     name: 'PlantScope',
-    subtitle:
-      'GIS-Based Site Suitability Assessment & Reforestation Monitoring System with Geospatial Analytics for Ormoc City',
+    subtitle: 'One system for reforestation work',
     tagline: 'GIS site screening and reforestation monitoring for Ormoc City.',
     meta: ['Academic Capstone', 'Team of 3', 'November 2025 – November 2026'],
-    summary:
-      "Web platform and offline mobile app for Ormoc City's Environment and Natural Resources Office (ENRO), taking a reforestation site from satellite screening to field verification, planting, and survival monitoring.",
+    caseStudy: {
+      problem:
+        "Ormoc City's Environment and Natural Resources Office (ENRO) relied on spreadsheets, paper forms and separate mapping tools to manage reforestation.",
+      role: 'I developed the web platform, the offline mobile field app and the backend APIs.',
+      solution:
+        'The system screens sites using satellite and hazard data, records plot boundaries and geotagged field reports, and tracks how each species survives.',
+      challenge:
+        'Field sites can have weak or no signal. I saved reports on the phone first and sent them once a connection returned, so staff could keep working.',
+      result:
+        'Ten ENRO personnel rated it 4.84 out of 5 on the ISO/IEC 25010 software quality standard.',
+      learned:
+        'Design around how people work in the field, not only how the app behaves at my desk.',
+    },
     screenshots: [
       {
         src: '/projects/plantscope-landing.jpg',
@@ -24,12 +34,7 @@ export const projects: Project[] = [
         alt: 'PlantScope map view: satellite map of Ormoc City with reforestation site markers and analysis tools',
       },
     ],
-    tech: ['React', 'TypeScript', 'React Native', 'Django', 'PostgreSQL', 'Leaflet'],
-    highlights: [
-      "Developed the React 19 web platform, offline-capable React Native field app, and Django REST APIs on PostgreSQL, replacing ENRO's spreadsheets, paper forms, and separate GIS tools with one system of record.",
-      'Implemented remote screening — NDVI on Sentinel-2 (0.2–0.4 threshold), PHIVOLCS and MGB hazard layers, and NASA FIRMS hotspots — as multi-criteria (MCDA) inputs the GIS Specialist weighs, shortlisting sites before field visits.',
-      'Delivered the ground-verification and monitoring chain, from plot-by-plot GPS boundary capture and geotagged offline reports to species-level survival metrics, rated 4.84/5.00 on ISO/IEC 25010 by ten ENRO personnel.',
-    ],
+    tech: ['React 19', 'React Native', 'Django', 'PostgreSQL'],
     links: [
       { label: 'Live Demo', href: 'https://plantscope.org' },
       { label: 'GitHub', href: 'https://github.com/KimArthemSon/PlantScope' },
@@ -38,11 +43,22 @@ export const projects: Project[] = [
   {
     id: 'launchkit',
     name: 'LaunchKit',
-    subtitle: 'Multi-Vendor Digital Marketplace for Developer Assets',
+    subtitle: 'A marketplace for developer assets',
     tagline: 'Marketplace for developers to buy and sell digital assets.',
     meta: ['Personal Project', 'October 2026'],
-    summary:
-      'Marketplace MVP for developers, IT students, and hackathon teams to buy and sell device mockups, pitch deck templates, and demo video overlays.',
+    caseStudy: {
+      problem:
+        'Students and hackathon teams often need mockups, pitch decks and demo overlays quickly, and I wanted one place to buy and sell them.',
+      role: 'I designed and built the whole MVP.',
+      solution:
+        'Separate buyer and seller dashboards, Google sign-in, file uploads, checkout in Stripe test mode and live sale notifications.',
+      challenge:
+        'A buyer could click Pay twice or retry after a slow response. I added duplicate-charge protection so one order is charged only once.',
+      result:
+        'A working MVP that handles 8% tax, a 10% platform fee and a 7-day hold on seller payouts, with automated checks on every pull request.',
+      learned:
+        'Payment features need careful handling of failures and repeats, not just the successful path.',
+    },
     screenshots: [
       {
         src: '/projects/launchkit-landing.jpg',
@@ -65,25 +81,7 @@ export const projects: Project[] = [
         alt: 'LaunchKit seller dashboard showing earnings, sales, an earnings chart, and top products',
       },
     ],
-    tech: [
-      'React 19',
-      'TypeScript',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'Stripe',
-      'Socket.IO',
-      'JWT',
-      'Google OAuth 2.0',
-      'Multer',
-      'GitHub Actions',
-      'Vercel',
-    ],
-    highlights: [
-      'Architected the platform on React 19, TypeScript, Node.js, and MongoDB with role-based buyer and seller dashboards, JWT + Google OAuth 2.0 authentication, and secure file uploads using Multer.',
-      'Integrated Stripe payments in test mode with card tokenization and duplicate-charge protection, handling 8% tax, 10% platform fee splitting, and 7-day seller payout holds.',
-      'Built real-time seller sales notifications with Socket.IO, and set up CI/CD with GitHub Actions to check every pull request and Vercel to deploy the frontend.',
-    ],
+    tech: ['React 19', 'TypeScript', 'Node.js', 'MongoDB', 'Socket.IO', 'GitHub Actions', 'Vercel'],
     links: [
       { label: 'Live Demo', href: 'https://lunch-kit.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/KimArthemSon/LunchKit' },
@@ -92,29 +90,34 @@ export const projects: Project[] = [
   {
     id: 'footlocker-pos',
     name: 'FootLocker POS',
-    subtitle: 'Point-of-Sale and Inventory System for Retail',
+    subtitle: 'Sales and inventory for a retail store',
     tagline: 'Point-of-sale and inventory system for a retail store.',
     meta: ['Academic Project', 'October 2025'],
-    summary:
-      'A point-of-sale and inventory system for a footwear and apparel store, with separate Manager and Cashier roles and a companion mobile login.',
+    caseStudy: {
+      problem:
+        'A footwear and apparel store needs to manage products and sales, while limiting what each staff member can access.',
+      role: 'I built the system, including the database, web screens and mobile login.',
+      solution:
+        'A point-of-sale and inventory system with separate Manager and Cashier logins, and search and filters for products, suppliers and accounts.',
+      challenge:
+        'Cashiers should not reach manager functions. I showed each role its own menu and kept passwords hashed.',
+      result:
+        'A working system managing more than 40 products, with a mobile login that shares the same backend.',
+      learned: 'Plan user roles early, because they affect the database and every screen.',
+    },
     screenshots: [
-      {
-        src: '/projects/footlocker-pos.jpg',
-        caption: 'Cashier POS',
-        alt: 'FootLocker POS cashier screen: category sidebar, brand filter and search, product grid of sneakers with sizes and prices, and a cart with subtotal, discount, payment method, cash tendered, and change',
-      },
       {
         src: '/projects/footlocker-login.jpg',
         caption: 'Log in',
         alt: 'FootLocker POS login page: username and password form beside a sneaker image, over a dark street-court background',
       },
+      {
+        src: '/projects/footlocker-pos.jpg',
+        caption: 'Cashier POS',
+        alt: 'FootLocker POS cashier screen: category sidebar, brand filter and search, product grid of sneakers with sizes and prices, and a cart with subtotal, discount, payment method, cash tendered, and change',
+      },
     ],
     tech: ['PHP', 'MySQL', 'React Native', 'Expo', 'RESTful APIs'],
-    highlights: [
-      'Built a PHP and MySQL POS with separate Manager and Cashier logins and hashed passwords, so each role sees only its own tools.',
-      'Developed product, brand, category, supplier, and account management with search, filters, and image uploads, covering 40+ products.',
-      'Created a React Native (Expo) mobile login that uses the same backend through a REST API.',
-    ],
     links: [
       { label: 'Live Demo', href: '#' },
       { label: 'GitHub', href: '#' },

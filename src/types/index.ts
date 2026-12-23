@@ -113,6 +113,15 @@ export interface ProjectScreenshot {
   alt: string;
 }
 
+export interface CaseStudy {
+  problem: string;
+  role: string;
+  solution: string;
+  challenge: string;
+  result: string;
+  learned: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -120,11 +129,10 @@ export interface Project {
   /** One short line for the compact preview cards in the hero. */
   tagline: string;
   meta: string[];
-  summary: string;
+  caseStudy: CaseStudy;
   /** First one is the cover. The gallery cycles through them. */
   screenshots: ProjectScreenshot[];
   tech: string[];
-  highlights: string[];
   links: ProjectLink[];
 }
 

@@ -40,11 +40,6 @@ function buildFan(projects: Project[]): FanItem[] {
       }
     }
   }
-  // Put the third shot in the last slot and the last shot in the third slot.
-  if (items.length >= 4) {
-    const last = items.length - 1;
-    [items[2], items[last]] = [items[last], items[2]];
-  }
   return items;
 }
 
@@ -77,7 +72,7 @@ export function Hero({ profile, projectsId, projects }: HeroProps) {
   return (
     <Section id="home" label="Introduction" className="overflow-hidden pb-16 pt-10 text-center sm:pb-20 sm:pt-12 lg:pb-20 lg:pt-14">
       <p className="stagger-item eyebrow" style={stagger(0)}>
-        {profile.name} · {profile.role}
+        {profile.name} · Portfolio
       </p>
 
       <h1 className="heading-display mx-auto mt-4 max-w-5xl">
@@ -96,7 +91,7 @@ export function Hero({ profile, projectsId, projects }: HeroProps) {
       >
         <ul
           aria-label="Project previews"
-          className="flex items-start justify-center px-1 py-6 sm:px-2 sm:py-10 [perspective:1200px]"
+          className="flex translate-x-2 items-start justify-center px-1 py-6 sm:translate-x-0 sm:px-2 sm:py-10 [perspective:1200px]"
         >
           {fan.map((item, i) => {
             const href = projectPath(item.projectId);
