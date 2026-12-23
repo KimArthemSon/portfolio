@@ -38,6 +38,8 @@ import {
   SiTauri,
   SiLaravel,
   SiVuedotjs,
+  SiPostman,
+  SiExpo,
 } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 import { TbBrandOpenai } from 'react-icons/tb';
@@ -64,6 +66,7 @@ export const techIcons: Record<string, TechIcon> = {
   Svelte: { icon: SiSvelte, color: '#FF3E00' },
   Vue: { icon: SiVuedotjs, color: '#4FC08D' },
   Tauri: { icon: SiTauri, color: '#FFC131' },
+  Expo: { icon: SiExpo },
 
   // Backend
   'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
@@ -107,6 +110,7 @@ export const techIcons: Record<string, TechIcon> = {
   GitHub: { icon: SiGithub },
   Docker: { icon: SiDocker, color: '#2496ED' },
   'VS Code': { icon: VscVscode, color: '#007ACC' },
+  Postman: { icon: SiPostman, color: '#FF6C37' },
   'GIS & Geospatial Analysis': { icon: FiMap },
 
   // AI tools

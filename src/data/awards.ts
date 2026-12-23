@@ -1,6 +1,6 @@
 import type { Award } from '../types';
 
-export const awardsHeading: [string, string] = ['Awards', '& Recognitions'];
+export const awardsHeading: [string, string?] = ['Awards', '& Recognitions'];
 
 export const awardsIntro =
   'Recognition from regional and national programming competitions, and from my college.';
@@ -30,11 +30,15 @@ export const awards: Award[] = [
     issuer: 'National Programming Challenge, CodeChum',
     date: 'November 2025',
     kind: 'participant',
+    image: '/certificates/npc-2025-season2.png',
+    href: 'https://wlcormoc.codechum.com/certificates/16809',
   },
   {
     title: 'Participant',
     issuer: 'National Programming Challenge, CodeChum',
     date: 'October 2024',
     kind: 'participant',
+    image: '/certificates/npc-2024.png',
+    href: 'https://wlcormoc.codechum.com/certificates/2819',
   },
 ];

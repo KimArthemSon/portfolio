@@ -2,7 +2,7 @@ import { useRef, useState, type MouseEvent } from 'react';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { webp } from '../../lib/images';
 import { scrollToSection } from '../../lib/scroll';
-import type { NavItem } from '../../types';
+import type { NavItem, SocialLink } from '../../types';
 import { StatusDot } from '../ui/StatusDot';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { MobileMenu } from './MobileMenu';
@@ -14,9 +14,11 @@ interface NavProps {
   status: string;
   /** Photo shown beside the name in the mobile bar; an outlined circle when omitted. */
   avatar?: string;
+  /** Icon links shown under the theme toggle on desktop. */
+  socials: SocialLink[];
 }
 
-export function Nav({ items, name, status, avatar }: NavProps) {
+export function Nav({ items, name, status, avatar, socials }: NavProps) {
   const activeId = useActiveSection(items.map((item) => item.id));
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -63,7 +65,7 @@ export function Nav({ items, name, status, avatar }: NavProps) {
               <span aria-hidden="true" className="h-7 w-7 shrink-0 rounded-full border-[2.5px] border-ink" />
             )}
             <span className="truncate text-sm font-medium text-ink">{name}</span>
-            <span className="ml-1 hidden items-center gap-1.5 text-xs text-muted min-[360px]:flex">
+            <span className="ml-1 hidden items-center gap-1.5 whitespace-nowrap text-xs text-muted sm:flex">
               <StatusDot pulse />
               {status}
             </span>
@@ -91,10 +93,11 @@ export function Nav({ items, name, status, avatar }: NavProps) {
         activeId={activeId}
         onClose={closeMenu}
         onNavigate={navigateFromMenu}
+        socials={socials}
       />
 
       {/* Desktop: right-side rail */}
-      <SideRail items={items} activeId={activeId} />
+      <SideRail items={items} activeId={activeId} socials={socials} />
     </header>
   );
 }

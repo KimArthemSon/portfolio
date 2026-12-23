@@ -12,7 +12,7 @@ export function Contact({ contact }: ContactProps) {
   const [user, domain] = contact.email.split('@');
 
   return (
-    <Section id="contact" label="Contact" number="05">
+    <Section id="contact" label="Contact" number="06">
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <div>
           <h2 className="heading-display">{contact.heading}</h2>

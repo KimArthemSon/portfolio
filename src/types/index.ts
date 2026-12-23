@@ -73,26 +73,31 @@ export interface Service {
   tags: string[];
 }
 
-export interface Role {
-  title: string;
-  detail: string;
-  /** Small badge, e.g. "Priority". */
-  tag?: string;
-  /** Render as the dark, emphasized card. */
-  highlight?: boolean;
+export interface AboutFact {
+  label: string;
+  value: string;
 }
 
 export interface ServicesContent {
   heading: [string, string];
-  lookingFor: {
+  about: {
     label: string;
-    cta: { label: string; href: string };
-    roles: Role[];
+    facts: AboutFact[];
   };
   offer: {
     label: string;
     services: Service[];
   };
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  /** Link to the certificate or credential, if available. */
+  href?: string;
+  /** Path under public/ to the certificate image. Shown in a preview modal. */
+  image?: string;
 }
 
 export interface ProjectLink {
@@ -112,6 +117,8 @@ export interface Project {
   id: string;
   name: string;
   subtitle: string;
+  /** One short line for the compact preview cards in the hero. */
+  tagline: string;
   meta: string[];
   summary: string;
   /** First one is the cover. The gallery cycles through them. */
@@ -153,4 +160,8 @@ export interface Award {
   issuer: string;
   date: string;
   kind: AwardKind;
+  /** Link to a certificate or proof, if available. */
+  href?: string;
+  /** Path under public/ to the certificate image. Shown in a preview modal. */
+  image?: string;
 }

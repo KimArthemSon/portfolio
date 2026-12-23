@@ -1,15 +1,16 @@
 import type { MouseEvent } from 'react';
 import { scrollToSection } from '../../lib/scroll';
-import type { NavItem } from '../../types';
+import type { NavItem, SocialLink } from '../../types';
 import { ThemeToggle } from '../ui/ThemeToggle';
 
 interface SideRailProps {
   items: NavItem[];
   activeId: string;
+  socials: SocialLink[];
 }
 
 /** Desktop-only quiet progress indicator pinned to the right edge. */
-export function SideRail({ items, activeId }: SideRailProps) {
+export function SideRail({ items, activeId, socials }: SideRailProps) {
   const onClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     scrollToSection(id);
@@ -44,7 +45,27 @@ export function SideRail({ items, activeId }: SideRailProps) {
           })}
         </ul>
       </nav>
-      <ThemeToggle className="-mr-2.5" />
+      <div className="flex flex-col items-center gap-2.5">
+        <ThemeToggle />
+        <ul aria-label="Profiles" className="flex flex-col items-center gap-1.5">
+          {socials.map(({ label, href, icon: Icon }) => {
+            const external = href.startsWith('http');
+            return (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  aria-label={label}
+                  title={label}
+                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full text-ink/45 transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-inset hover:text-ink focus-visible:rounded-full motion-reduce:transform-none"
+                >
+                  <Icon aria-hidden="true" className="h-[17px] w-[17px]" strokeWidth={1.75} />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }

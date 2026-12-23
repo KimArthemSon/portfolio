@@ -85,7 +85,7 @@ export function Marquee({ items, speed = 55 }: MarqueeProps) {
   return (
     <div
       aria-hidden="true"
-      className="rounded-card bg-surface py-6 sm:py-7"
+      className="py-6 sm:py-8"
       onMouseEnter={() => (hoveredRef.current = true)}
       onMouseLeave={() => (hoveredRef.current = false)}
     >

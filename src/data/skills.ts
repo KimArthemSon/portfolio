@@ -1,6 +1,6 @@
 import type { Skill, Stack } from '../types';
 
-export const skillsHeading = 'Skills';
+export const skillsHeading = 'Tech Stack';
 
 export const stacksLabel = 'Proficient stacks';
 export const toolboxLabel = 'Full toolbox';
@@ -34,6 +34,7 @@ export const skills: Skill[] = [
     items: [
       'React.js',
       'React Native',
+      'Expo',
       'Svelte',
       'Tauri',
       'TypeScript',
@@ -47,26 +48,26 @@ export const skills: Skill[] = [
   },
   {
     category: 'Backend',
-    items: ['Node.js', 'Express.js', 'Django'],
+    items: ['Node.js', 'Express.js', 'Django', 'RESTful APIs', 'Socket.IO', 'Stripe'],
     familiar: ['Laravel'],
   },
   { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
   {
     category: 'Deployment',
-    items: ['Vercel', 'Render', 'Supabase', 'Firebase', 'GoDaddy', 'Hostinger'],
+    items: ['Vercel', 'Render', 'Supabase', 'Firebase', 'GoDaddy', 'Hostinger', 'GitHub Actions'],
   },
   {
     category: 'Languages',
-    items: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'Java', 'C++', 'PHP'],
+    items: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'PHP', 'Java', 'C++'],
   },
-  { category: 'Tools', items: ['Git', 'GitHub', 'Docker', 'VS Code'] },
-  { category: 'AI Tools', items: ['Claude', 'ChatGPT', 'Qwen'] },
-  { category: 'Currently Learning', items: ['AWS'] },
+  { category: 'Tools', items: ['Git', 'GitHub', 'Postman', 'VS Code'] },
+  { category: 'Currently Learning', items: ['AWS', 'AI Engineering'] },
 ];
 
 /** The scrolling logo strip under the hero. */
 export const marqueeTech: string[] = [
   'React.js',
+  'React Native',
   'TypeScript',
   'JavaScript (ES6+)',
   'HTML5',
@@ -81,9 +82,10 @@ export const marqueeTech: string[] = [
   'Python',
   'Leaflet',
   'Express.js',
+  'Socket.IO',
+  'Stripe',
   'Git',
+  'GitHub Actions',
+  'Postman',
   'VS Code',
-  'Claude',
-  'ChatGPT',
-  'Qwen',
 ];

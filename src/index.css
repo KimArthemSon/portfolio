@@ -4,11 +4,11 @@
 
 /* Colors are stored as RGB channels so Tailwind's opacity modifiers work (e.g. text-ink/40). */
 :root {
-  --color-page: 232 232 230; /* #E8E8E6 */
-  --color-surface: 244 244 242; /* #F4F4F2 */
-  --color-inset: 236 236 233; /* #ECECE9 — screenshot wells, pills */
-  --color-ink: 26 26 26; /* #1A1A1A */
-  --color-muted: 119 119 116; /* #777774 */
+  --color-page: 222 222 217; /* #DEDED9 — soft warm gray, easier on the eyes */
+  --color-surface: 233 233 228; /* #E9E9E4 */
+  --color-inset: 211 211 205; /* #D3D3CD — screenshot wells, pills */
+  --color-ink: 28 28 26; /* #1C1C1A */
+  --color-muted: 99 99 95; /* #63635F */
   color-scheme: light;
 }
 
@@ -74,18 +74,50 @@
     @apply w-full rounded-2xl bg-inset px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/70 transition-shadow focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-ink/30;
   }
 
-  /* Entrance animation: fade up ~12px. */
+  /* Entrance animation on scroll: each section rises, scales in slightly, and clears. */
   .reveal {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(40px) scale(0.97);
+    filter: blur(6px);
     transition:
-      opacity 700ms ease-out,
-      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 800ms ease-out,
+      transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 800ms ease-out;
   }
 
   .reveal.is-visible {
     opacity: 1;
     transform: none;
+    filter: none;
+  }
+
+  /* Hero fan card: settles into its angle once the section is visible. */
+  .fan-card {
+    opacity: 0;
+    transform: translateY(70px);
+    transition:
+      opacity 700ms ease-out,
+      transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .is-visible .fan-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fan-card .fan-inner {
+    transform: translateY(var(--drop, 0px)) rotate(var(--rot, 0deg));
+    transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .fan-card:hover {
+    z-index: 30;
+  }
+
+  .fan-card:hover .fan-inner,
+  .fan-card:focus-within .fan-inner {
+    transform: translateY(calc(var(--drop, 0px) - 14px)) rotate(0deg) scale(1.06);
   }
 
   /*
@@ -126,9 +158,16 @@
     .reveal,
     .reveal.is-visible,
     .stagger-item,
-    .is-visible .stagger-item {
+    .is-visible .stagger-item,
+    .fan-card,
+    .is-visible .fan-card {
       opacity: 1;
       transform: none;
+      filter: none;
+      transition: none;
+    }
+
+    .fan-card .fan-inner {
       transition: none;
     }
   }

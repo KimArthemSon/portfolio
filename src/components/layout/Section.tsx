@@ -1,13 +1,12 @@
 import { useRef, type ReactNode } from 'react';
 import { useInView } from '../../hooks/useInView';
-import { Card } from '../ui/Card';
 
 interface SectionProps {
   /** Anchor target and the id the nav rail observes. */
   id: string;
   /** Accessible name for the section landmark. */
   label: string;
-  /** Optional editorial index shown in the card's top-right corner, e.g. "01". */
+  /** Optional editorial index shown in the section's top-right corner, e.g. "01". */
   number?: string;
   children: ReactNode;
   className?: string;
@@ -25,17 +24,17 @@ export function Section({ id, label, number, children, className = '' }: Section
       tabIndex={-1}
       className={`reveal scroll-mt-24 outline-none lg:scroll-mt-4 ${visible ? 'is-visible' : ''}`}
     >
-      <Card className={`relative ${className}`}>
+      <div className={`relative px-1 py-16 sm:py-20 lg:py-24 ${className}`}>
         {number && (
           <span
             aria-hidden="true"
-            className="absolute right-7 top-7 text-xs tabular-nums tracking-[0.18em] text-muted/70 sm:right-10 sm:top-10 lg:right-12 lg:top-12"
+            className="absolute right-2 top-16 text-xs tabular-nums tracking-[0.18em] text-muted/70 lg:top-24"
           >
             ({number})
           </span>
         )}
         {children}
-      </Card>
+      </div>
     </section>
   );
 }

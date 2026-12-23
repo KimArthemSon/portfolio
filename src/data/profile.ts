@@ -8,17 +8,17 @@ const linkedin = 'https://www.linkedin.com/in/kim-arthem-son-2a98533a6';
 export const profile: Profile = {
   name: 'Kim Arthem Son',
   shortName: 'Kim Arthem',
-  role: 'Full-Stack Developer',
+  role: 'Freelance Full-Stack Developer',
   // Square image in public/. Set to undefined to show a plain placeholder circle.
   avatar: '/avatar.jpg',
   city: 'Ormoc City',
   timeZone: 'Asia/Manila',
-  heroHeading: ["Hi, I'm Kim:", 'Full-Stack Developer'],
+  heroHeading: ["Hi, I'm Kim:", 'Freelance Full-Stack Developer'],
   heroIntro:
-    'BSIT student building full-stack web and mobile applications, RESTful APIs, and GIS-based systems — from database design through to deployed interface.',
+    'I build websites, business systems, and mobile apps for businesses and organizations that want to replace manual work or launch a product.',
   availability: {
-    short: 'Available',
-    detail: 'Available for OJT internship · December 2026 · 600 hours · Preferably remote / work from home',
+    short: 'Available for freelance',
+    detail: 'Available for freelance projects · Websites, business systems, and mobile apps · Remote',
   },
   resumeUrl: '/resume.pdf',
   socials: [
@@ -29,7 +29,7 @@ export const profile: Profile = {
   heroPrimaryCta: 'View Projects',
   contact: {
     heading: "Let's build something.",
-    intro: 'Open to software development internships and collaboration.',
+    intro: 'Open for freelance projects and collaboration. Tell me what you need, and I will get back to you.',
     email,
     links: [
       { label: 'GitHub', value: 'GitHub', href: github },
@@ -41,7 +41,7 @@ export const profile: Profile = {
       nameLabel: 'Your name',
       namePlaceholder: 'Juan Dela Cruz',
       subjectLabel: 'Subject',
-      subjectPlaceholder: 'Internship opportunity',
+      subjectPlaceholder: 'Freelance project inquiry',
       defaultSubject: 'Hello from your portfolio',
       messageLabel: 'Message',
       messagePlaceholder: "Hi Kim, I'd like to talk about…",
@@ -57,9 +57,10 @@ export const profile: Profile = {
 
 export const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
-  { id: 'services', label: 'Services' },
+  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'awards', label: 'Awards' },
+  { id: 'skills', label: 'Tech Stack' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'awards', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ];

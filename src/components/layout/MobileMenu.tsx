@@ -1,6 +1,6 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { FiX } from 'react-icons/fi';
-import type { NavItem } from '../../types';
+import type { NavItem, SocialLink } from '../../types';
 
 interface MobileMenuProps {
   open: boolean;
@@ -10,11 +10,12 @@ interface MobileMenuProps {
   onClose: () => void;
   /** Close and go to a section — focus moves to that section. */
   onNavigate: (id: string) => void;
+  socials: SocialLink[];
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function MobileMenu({ open, items, activeId, onClose, onNavigate }: MobileMenuProps) {
+export function MobileMenu({ open, items, activeId, onClose, onNavigate, socials }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -123,6 +124,24 @@ export function MobileMenu({ open, items, activeId, onClose, onNavigate }: Mobil
           })}
         </ul>
       </nav>
+
+      <ul aria-label="Profiles" className="mt-auto flex flex-wrap gap-2 px-5">
+        {socials.map(({ label, href, icon: Icon }) => {
+          const external = href.startsWith('http');
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="inline-flex h-11 items-center gap-2.5 rounded-full bg-inset pl-3.5 pr-4 text-sm font-medium text-ink"
+              >
+                <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

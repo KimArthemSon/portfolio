@@ -8,6 +8,7 @@ export const projects: Project[] = [
     name: 'PlantScope',
     subtitle:
       'GIS-Based Site Suitability Assessment & Reforestation Monitoring System with Geospatial Analytics for Ormoc City',
+    tagline: 'GIS site screening and reforestation monitoring for Ormoc City.',
     meta: ['Academic Capstone', 'Team of 3', 'November 2025 – November 2026'],
     summary:
       "Web platform and offline mobile app for Ormoc City's Environment and Natural Resources Office (ENRO), taking a reforestation site from satellite screening to field verification, planting, and survival monitoring.",
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     id: 'launchkit',
     name: 'LaunchKit',
     subtitle: 'Multi-Vendor Digital Marketplace for Developer Assets',
+    tagline: 'Marketplace for developers to buy and sell digital assets.',
     meta: ['Personal Project', 'October 2026'],
     summary:
       'Marketplace MVP for developers, IT students, and hackathon teams to buy and sell device mockups, pitch deck templates, and demo video overlays.',
@@ -91,6 +93,7 @@ export const projects: Project[] = [
     id: 'footlocker-pos',
     name: 'FootLocker POS',
     subtitle: 'Point-of-Sale and Inventory System for Retail',
+    tagline: 'Point-of-sale and inventory system for a retail store.',
     meta: ['Academic Project', 'October 2025'],
     summary:
       'A point-of-sale and inventory system for a footwear and apparel store, with separate Manager and Cashier roles and a companion mobile login.',

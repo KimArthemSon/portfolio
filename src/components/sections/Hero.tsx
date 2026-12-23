@@ -1,145 +1,164 @@
-import { FiArrowDown, FiClock, FiDownload } from 'react-icons/fi';
-import { useLocalTime } from '../../hooks/useLocalTime';
-import { avif, webp } from '../../lib/images';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { FiArrowDown } from 'react-icons/fi';
+import type { Profile, Project } from '../../types';
+import { SCREENSHOT_WIDTHS, avifSrcSet, webpSrcSet } from '../../lib/images';
+import { linkHandler, projectPath } from '../../lib/router';
 import { stagger } from '../../lib/stagger';
-
-// React 18 doesn't type `fetchPriority` yet; the lowercase attribute passes straight to the DOM.
-const HIGH_PRIORITY = { fetchpriority: 'high' } as Record<string, string>;
-import type { Profile } from '../../types';
 import { Section } from '../layout/Section';
 import { Button } from '../ui/Button';
-import { StatusDot } from '../ui/StatusDot';
 
 interface HeroProps {
   profile: Profile;
   /** Section id the primary button scrolls to. */
   projectsId: string;
+  /** Projects shown as the fan of preview cards in the hero. */
+  projects: Project[];
 }
 
-export function Hero({ profile, projectsId }: HeroProps) {
+const FAN_SIZE = '(min-width: 1280px) 28vw, (min-width: 1024px) 24vw, 34vw';
+/** Card angle and vertical drop (px) across the fan. Even count, left to right. */
+const FAN_ROTATION = [-14, -9, -4, 4, 9, 14];
+const FAN_DROP = [48, 20, 4, 4, 20, 48];
+const FAN_COUNT = 6;
+
+interface FanItem {
+  projectId: string;
+  projectName: string;
+  src: string;
+}
+
+/** Takes the cover shot of each project first, then fills with extra screens, up to FAN_COUNT. */
+function buildFan(projects: Project[]): FanItem[] {
+  const items: FanItem[] = [];
+  const maxShots = Math.max(0, ...projects.map((p) => p.screenshots.length));
+  for (let shotIndex = 0; shotIndex < maxShots && items.length < FAN_COUNT; shotIndex++) {
+    for (const project of projects) {
+      const shot = project.screenshots[shotIndex];
+      if (shot) {
+        items.push({ projectId: project.id, projectName: project.name, src: shot.src });
+        if (items.length >= FAN_COUNT) break;
+      }
+    }
+  }
+  // Put the third shot in the last slot and the last shot in the third slot.
+  if (items.length >= 4) {
+    const last = items.length - 1;
+    [items[2], items[last]] = [items[last], items[2]];
+  }
+  return items;
+}
+
+/** True when the visitor asked for less motion. */
+function prefersReducedMotion() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function Hero({ profile, projectsId, projects }: HeroProps) {
   const [line1, line2] = profile.heroHeading;
-  const time = useLocalTime(profile.timeZone);
+  const fan = buildFan(projects);
+
+  // Small parallax: the fan drifts up a little as the page scrolls.
+  const [scroll, setScroll] = useState(0);
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setScroll(Math.min(window.scrollY, 700)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   return (
-    <Section id="home" label="Introduction" className="lg:py-[88px]">
-      {/* Header row */}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex items-center gap-3.5">
-          <div className="leading-tight">
-            <p className="text-[15px] font-medium text-ink">{profile.name}</p>
-            <p className="text-[13px] text-muted">{profile.role}</p>
-          </div>
-        </div>
-        {time && (
-          <p className="flex items-center gap-2 text-[13px] tabular-nums text-muted">
-            <FiClock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>
-              {profile.city} · <time>{time}</time>
-            </span>
-          </p>
-        )}
+    <Section id="home" label="Introduction" className="overflow-hidden pb-16 pt-10 text-center sm:pb-20 sm:pt-12 lg:pb-20 lg:pt-14">
+      <p className="stagger-item eyebrow" style={stagger(0)}>
+        {profile.name} · {profile.role}
+      </p>
+
+      <h1 className="heading-display mx-auto mt-4 max-w-5xl">
+        <span className="stagger-item block" style={stagger(1)}>
+          {line1}
+        </span>
+        <span className="stagger-item block text-muted" style={stagger(2)}>
+          {line2}
+        </span>
+      </h1>
+
+      {/* Fan of project screenshots, like a hand of cards. */}
+      <div
+        className="stagger-item mt-4 sm:mt-6"
+        style={{ ...stagger(3), transform: `translate3d(0, ${-scroll * 0.06}px, 0)` }}
+      >
+        <ul
+          aria-label="Project previews"
+          className="flex items-start justify-center px-1 py-6 sm:px-2 sm:py-10 [perspective:1200px]"
+        >
+          {fan.map((item, i) => {
+            const href = projectPath(item.projectId);
+            const isLast = i === fan.length - 1;
+            return (
+              <li
+                key={`${item.projectId}-${item.src}`}
+                className={`fan-card relative -ml-7 first:ml-0 sm:-ml-14 lg:-ml-14 xl:-ml-16 ${
+                  isLast ? 'hidden lg:block' : ''
+                }`}
+                style={
+                  {
+                    '--rot': `${FAN_ROTATION[i] ?? 0}deg`,
+                    '--drop': `${FAN_DROP[i] ?? 0}px`,
+                    '--delay': `${260 + i * 90}ms`,
+                    zIndex: i + 1,
+                  } as CSSProperties
+                }
+              >
+                <a
+                  href={href}
+                  onClick={linkHandler(href)}
+                  aria-label={`Open ${item.projectName}`}
+                  className="fan-inner group block rounded-[20px] focus-visible:rounded-[20px]"
+                >
+                  <span className="block overflow-hidden rounded-[20px] bg-surface p-2 shadow-[0_22px_44px_-22px_rgb(0_0_0/0.5)] ring-1 ring-ink/[0.06] transition-shadow duration-500 ease-out group-hover:shadow-[0_34px_60px_-24px_rgb(0_0_0/0.6)]">
+                    <span className="block w-[4.75rem] overflow-hidden rounded-[12px] bg-inset sm:w-36 lg:w-44 xl:w-52">
+                      <picture>
+                        <source type="image/avif" srcSet={avifSrcSet(item.src, SCREENSHOT_WIDTHS)} sizes={FAN_SIZE} />
+                        <source type="image/webp" srcSet={webpSrcSet(item.src, SCREENSHOT_WIDTHS)} sizes={FAN_SIZE} />
+                        <img
+                          src={item.src}
+                          alt=""
+                          width={1280}
+                          height={610}
+                          loading="lazy"
+                          decoding="async"
+                          className="block aspect-[16/10] w-full object-cover object-top"
+                        />
+                      </picture>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <div className="mt-10 grid items-center gap-10 sm:mt-14 sm:gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-16">
-        <div>
-          <h1 className="heading-display">
-            <span className="stagger-item block" style={stagger(0)}>
-              {line1}
-            </span>
-            <span className="stagger-item block text-muted" style={stagger(1)}>
-              {line2}
-            </span>
-          </h1>
+      <p className="body-copy stagger-item mx-auto mt-6 max-w-xl sm:mt-8 sm:text-lg" style={stagger(4)}>
+        {profile.heroIntro}
+      </p>
 
-          <p className="body-copy stagger-item mt-7" style={stagger(2)}>
-            {profile.heroIntro}
-          </p>
-
-          <p
-            className="stagger-item mt-6 inline-flex items-start gap-2.5 rounded-2xl bg-inset px-4 py-2 text-[13px] leading-relaxed text-ink/80"
-            style={stagger(3)}
-          >
-            <StatusDot pulse className="mt-[7px]" />
-            <span>{profile.availability.detail}</span>
-          </p>
-
-          <div className="stagger-item mt-10 flex flex-wrap gap-3" style={stagger(4)}>
-            <Button href={`#${projectsId}`} variant="filled">
-              {profile.heroPrimaryCta}
-              <FiArrowDown
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:animate-bounce motion-reduce:animate-none"
-                strokeWidth={1.75}
-              />
-            </Button>
-            <Button href={profile.resumeUrl} variant="outline" download="Kim Arthem Son Resume.pdf">
-              Download Resume
-              <FiDownload
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                strokeWidth={1.75}
-              />
-            </Button>
-          </div>
-
-          <div className="stagger-item mt-10" style={stagger(5)}>
-            <p className="eyebrow">Find me on</p>
-            <ul className="mt-3 flex flex-wrap items-center gap-2" aria-label="Profiles">
-              {profile.socials.map(({ label, href, icon: Icon }) => {
-                const external = href.startsWith('http');
-                return (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-inset pl-3.5 pr-4 text-sm font-medium text-ink ring-1 ring-inset ring-ink/[0.06] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-surface hover:shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)] focus-visible:rounded-full motion-reduce:transform-none"
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-rotate-[8deg] group-hover:scale-110"
-                        strokeWidth={1.75}
-                      />
-                      {label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-
-        {/* Portrait: above the heading on phones and tablets, beside it on desktop. Gently floats, tilts on hover. */}
-        {profile.avatar && (
-          <div className="stagger-item order-first w-44 sm:w-52 lg:order-none lg:w-auto" style={stagger(0)}>
-            <div className="animate-float motion-reduce:animate-none">
-              <div className="group relative transition-transform duration-500 ease-out hover:-rotate-2 hover:scale-[1.03] motion-reduce:transform-none">
-                {/* Offset outline frame behind the photo */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 rounded-[24px] border border-ink/15 transition-transform duration-500 ease-out group-hover:translate-x-5 group-hover:translate-y-5"
-                />
-                <picture>
-                  <source type="image/avif" srcSet={avif(profile.avatar, 400)} />
-                  <source type="image/webp" srcSet={webp(profile.avatar, 400)} />
-                  <img
-                    src={profile.avatar}
-                    alt={`Portrait of ${profile.name}`}
-                    width={400}
-                    height={400}
-                    decoding="async"
-                    // Above the fold: fetch it first.
-                    {...HIGH_PRIORITY}
-                    className="relative aspect-[4/5] w-full rounded-[24px] bg-inset object-cover object-top"
-                  />
-                </picture>
-                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink">
-                  <StatusDot pulse />
-                  {profile.availability.short}
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="stagger-item mt-6 flex flex-wrap justify-center gap-3" style={stagger(5)}>
+        <Button href={`#${projectsId}`} variant="filled">
+          {profile.heroPrimaryCta}
+          <FiArrowDown
+            aria-hidden="true"
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:animate-bounce motion-reduce:animate-none"
+            strokeWidth={1.75}
+          />
+        </Button>
       </div>
     </Section>
   );
